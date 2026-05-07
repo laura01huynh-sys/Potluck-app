@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart' show User;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 // Your internal routing/initialization
 import 'services/firebase_service.dart';
 import 'models/recipe.dart';
@@ -49,6 +50,8 @@ import 'features/recipe/widgets/recipe_card.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env'); // Load API keys from .env (see .env.example)
+  ApiKeys.assertKeysPresent();         // Warn early in debug if any keys are missing
   await Firebase.initializeApp();
   runApp(PotluckApp(mainHomeBuilder: () => const MainNavigationHost()));
 }
