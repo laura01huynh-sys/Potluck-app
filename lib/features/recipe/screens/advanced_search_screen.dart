@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/constants.dart';
-import '../../../profile/models/user_profile.dart';
-import '../models/recipe_filters.dart';
+import '../../profile/models/user_profile.dart';
+import '../../../models/recipe_filters.dart';
 
 /// Advanced search / filter screen: diets, intolerances, cuisines, meal types,
 /// prep time, macros, cooking methods. Applies selections via [onApplyFilters].
@@ -37,7 +37,8 @@ class _AdvancedSearchScreenState extends State<AdvancedSearchScreen> {
     _searchController = TextEditingController();
     _selectedDiets = Set<String>.from(
       widget.userProfile.selectedLifestyles.where(
-        (l) => RecipeFilterOptions.diets.map((d) => d.toLowerCase()).contains(l),
+        (l) =>
+            RecipeFilterOptions.diets.map((d) => d.toLowerCase()).contains(l),
       ),
     );
     _selectedIntolerances = Set<String>.from(widget.userProfile.allergies);

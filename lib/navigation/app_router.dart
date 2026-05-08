@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import '../features/recipe/screens/recipe_detail_screen.dart';
 import '../features/recipe/screens/recipe_entry_screen.dart';
 import 'main_navigation_host.dart';
+import 'package:provider/provider.dart';
+import '../providers/pantry_provider.dart';
 
 class AppRouter {
   static final router = GoRouter(
@@ -14,7 +16,9 @@ class AppRouter {
       ),
       GoRoute(
         path: '/recipe/entry',
-        builder: (context, state) => const RecipeEntryScreen(),
+        builder: (context, state) => RecipeEntryScreen(
+          pantryIngredients: context.read<PantryProvider>().ingredients,
+        ),
       ),
       GoRoute(
         path: '/recipe/:id',

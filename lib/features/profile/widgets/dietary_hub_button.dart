@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants.dart';
+import '../../../core/constants.dart';
 import '../screens/dietary_hub_screen.dart';
 import '../models/user_profile.dart';
 
@@ -60,10 +60,7 @@ class DietaryHubButton extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     'Manage allergies & preferences',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
                   ),
                 ],
               ),

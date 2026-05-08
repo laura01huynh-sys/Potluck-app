@@ -31,6 +31,8 @@ import '../../../services/recipe_image_service.dart'; // Added
 import '../widgets/recipe_card.dart';
 import 'recipe_detail_screen.dart';
 import 'recipe_entry_screen.dart';
+import 'advanced_search_screen.dart';
+import '../../profile/screens/dietary_hub_screen.dart';
 
 class RecipeFeedScreen extends StatefulWidget {
   final List<Ingredient> sharedIngredients;

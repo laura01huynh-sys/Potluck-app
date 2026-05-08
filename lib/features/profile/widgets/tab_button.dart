@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants.dart';
+import '../../../core/constants.dart';
 
 /// Tab button for profile sections (Saved, Cooked, My Dishes, Dietary).
 class TabButton extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants.dart';
+import '../../../core/constants.dart';
 import 'stat_item.dart';
 
 /// Kitchen stats card: MADE, SHARED, FOLLOWERS.
@@ -39,21 +39,13 @@ class KitchenStatsCard extends StatelessWidget {
             label: 'MADE',
             icon: Icons.restaurant_menu,
           ),
-          Container(
-            width: 1,
-            height: 60,
-            color: kMutedGold.withOpacity(0.5),
-          ),
+          Container(width: 1, height: 60, color: kMutedGold.withOpacity(0.5)),
           StatItem(
             value: sharedCount,
             label: 'SHARED',
             icon: Icons.room_service,
           ),
-          Container(
-            width: 1,
-            height: 60,
-            color: kMutedGold.withOpacity(0.5),
-          ),
+          Container(width: 1, height: 60, color: kMutedGold.withOpacity(0.5)),
           StatItem(
             value: followerCount,
             label: 'FOLLOWERS',

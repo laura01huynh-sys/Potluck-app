@@ -67,12 +67,8 @@ class _MainNavigationHostState extends State<MainNavigationHost> {
       currentIndex: _currentIndex,
       onTabTapped: _onTabTapped,
       shoppingListCount: shoppingListCount,
-      tabBuilder: (index) => _buildScreen(
-        index,
-        pantryProvider,
-        profileProvider,
-        reviewProvider,
-      ),
+      tabBuilder: (index) =>
+          _buildScreen(index, pantryProvider, profileProvider, reviewProvider),
     );
   }
 
@@ -204,5 +200,6 @@ class _MainNavigationHostState extends State<MainNavigationHost> {
         );
       default:
         return const SizedBox.shrink();
+    }
   }
 }

@@ -35,9 +35,7 @@ class ProfileRecipeProvider {
 
   /// Count shared recipes (recipes posted by the user).
   int getSharedRecipesCount() {
-    return userRecipes
-        .where((recipe) => recipe['authorName'] == 'You')
-        .length;
+    return userRecipes.where((recipe) => recipe['authorName'] == 'You').length;
   }
 
   /// Returns saved recipes as [Recipe] objects, filtered by saved IDs.
@@ -49,8 +47,9 @@ class ProfileRecipeProvider {
       final id = map['id'] as String;
       if (!userProfile.savedRecipeIds.contains(id)) continue;
 
-      final recipeReviews =
-          communityReviews.where((r) => r.recipeId == id).toList();
+      final recipeReviews = communityReviews
+          .where((r) => r.recipeId == id)
+          .toList();
       final realReviewCount = recipeReviews.length;
       final realRating = realReviewCount > 0
           ? recipeReviews.map((r) => r.rating).reduce((a, b) => a + b) /
@@ -71,8 +70,9 @@ class ProfileRecipeProvider {
       final id = map['id'] as String;
       if (!userProfile.cookedRecipeIds.contains(id)) continue;
 
-      final recipeReviews =
-          communityReviews.where((r) => r.recipeId == id).toList();
+      final recipeReviews = communityReviews
+          .where((r) => r.recipeId == id)
+          .toList();
       final realReviewCount = recipeReviews.length;
       final realRating = realReviewCount > 0
           ? recipeReviews.map((r) => r.rating).reduce((a, b) => a + b) /
@@ -86,20 +86,18 @@ class ProfileRecipeProvider {
 
   /// Returns user's own recipes (authorName == 'You') as [Recipe] objects.
   List<Recipe> getMyDishesRecipes() {
-    return userRecipes
-        .where((map) => map['authorName'] == 'You')
-        .map((map) {
-          final id = map['id'] as String;
-          final recipeReviews =
-              communityReviews.where((r) => r.recipeId == id).toList();
-          final realReviewCount = recipeReviews.length;
-          final realRating = realReviewCount > 0
-              ? recipeReviews.map((r) => r.rating).reduce((a, b) => a + b) /
-                    realReviewCount
-              : 0.0;
-          return _mapToRecipe(map, realRating, realReviewCount, false);
-        })
-        .toList();
+    return userRecipes.where((map) => map['authorName'] == 'You').map((map) {
+      final id = map['id'] as String;
+      final recipeReviews = communityReviews
+          .where((r) => r.recipeId == id)
+          .toList();
+      final realReviewCount = recipeReviews.length;
+      final realRating = realReviewCount > 0
+          ? recipeReviews.map((r) => r.rating).reduce((a, b) => a + b) /
+                realReviewCount
+          : 0.0;
+      return _mapToRecipe(map, realRating, realReviewCount, false);
+    }).toList();
   }
 
   Recipe _mapToRecipe(
@@ -111,8 +109,8 @@ class ProfileRecipeProvider {
     final imageUrl = map['imageUrl'] as String?;
     final image = map['image'] as String?;
     final images = map['images'];
-    final fallbackImage = images is List && images.isNotEmpty
-        ? (images.first as Map?)?['url'] as String?
+    final fallbackImage = (images is List && images.isNotEmpty)
+        ? ((images.first as Map?)?['url'] as String?)
         : null;
 
     return Recipe(
@@ -126,7 +124,7 @@ class ProfileRecipeProvider {
       ingredientMeasurements:
           (map['ingredientMeasurements'] as Map<String, dynamic>?)
               ?.cast<String, String>() ??
-              {},
+          {},
       cookTimeMinutes: map['cookTime'] as int? ?? 30,
       rating: realRating,
       reviewCount: realReviewCount,
