@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants.dart';
+import '../../../core/constants.dart';
 
 /// Stat display for profile metrics (e.g. MADE, SHARED, FOLLOWERS).
 class StatItem extends StatelessWidget {

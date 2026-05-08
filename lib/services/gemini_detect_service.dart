@@ -1,8 +1,11 @@
 import 'dart:io';
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:http/http.dart' as http;
 import 'package:google_generative_ai/google_generative_ai.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../models/ingredient.dart';
+import '../core/constants.dart';
 import '../main.dart'; // For Ingredient, IngredientCategory, UnitType
 
 /// Service for AI-powered ingredient detection from images using Google Generative AI
@@ -328,7 +331,13 @@ If no food items are visible, return: {"ingredients": []}''',
   IngredientCategory _guessCategory(String name) {
     final lower = name.toLowerCase();
 
-    if (_matchesAny(lower, ['tomato', 'onion', 'garlic', 'lettuce', 'spinach'])) {
+    if (_matchesAny(lower, [
+      'tomato',
+      'onion',
+      'garlic',
+      'lettuce',
+      'spinach',
+    ])) {
       return IngredientCategory.produce;
     }
     if (_matchesAny(lower, ['milk', 'cheese', 'yogurt', 'butter', 'egg'])) {
@@ -375,4 +384,3 @@ If no food items are visible, return: {"ingredients": []}''',
     return text[0].toUpperCase() + text.substring(1).toLowerCase();
   }
 }
-
