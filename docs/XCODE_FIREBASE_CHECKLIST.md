@@ -8,9 +8,9 @@ Checked against your project. Fix any items that don’t match.
 
 - **Location:** `ios/Runner/GoogleService-Info.plist` — present.
 - **Xcode:** File is in the Runner target and in **Copy Bundle Resources** (project.pbxproj has `GoogleService-Info.plist in Resources`).
-- **Bundle ID:** Plist has `com.example.myFirstApp`; ensure the Runner target’s bundle ID in Xcode is the same.
+- **Bundle ID:** Plist has `com.example.potluckapp`; ensure the Runner target’s bundle ID in Xcode is the same.
 
-**Action:** In Xcode, select the Runner target → General → confirm **Bundle Identifier** is `com.example.myFirstApp`. No change needed if it already matches.
+**Action:** In Xcode, select the Runner target → General → confirm **Bundle Identifier** is `com.example.potluckapp`. No change needed if it already matches.
 
 ---
 
