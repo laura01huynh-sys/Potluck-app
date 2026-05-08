@@ -13,11 +13,14 @@ Potluck is a smart pantry management and recipe discovery app built with Flutter
 ## 🛠️ Tech Stack
 
 - **Frontend**: Flutter / Dart
+- **State Management**: Provider
+- **Navigation**: GoRouter
 - **AI/ML**: Google Gemini (Generative AI) for ingredient detection
 - **Backend/APIs**: 
-  - Spoonacular API for recipe data
-  - Firebase (Authentication & Firestore)
-- **Storage**: SharedPreferences for local caching
+  - Edamam API for recipe data
+  - Firebase 12+ (Authentication & Firestore)
+  - Precompiled binary frameworks for faster iOS builds
+- **Storage**: SharedPreferences & Firestore
 
 ## 🚀 Getting Started
 
@@ -54,9 +57,11 @@ EDAMAM_APP_KEY=your_edamam_app_key_here
 | `EDAMAM_APP_ID` / `EDAMAM_APP_KEY` | [Edamam Developer Portal](https://developer.edamam.com/) |
 
 ### 3. Set Up iOS (first time only)
+The project requires **iOS 15.0** or higher. We use precompiled binary frameworks to minimize compilation time.
+
 ```bash
 cd ios
-pod install
+pod install --repo-update
 cd ..
 ```
 
@@ -72,16 +77,19 @@ flutter run -d android
 
 ## 📁 Project Structure
 
-- `lib/main.dart`: Main application entry and core UI screens.
-- `lib/services/`: API and AI service integrations (Gemini, Spoonacular).
-- `lib/providers/`: State management for pantry and user data.
-- `lib/models/`: Data models for Ingredients, Recipes, and Categories.
+- `lib/app.dart`: Application root with MultiProvider and auth routing.
+- `lib/features/`: Feature-first modules (recipe, pantry, profile, auth).
+- `lib/navigation/`: AppRouter configuration with `GoRouter`.
+- `lib/providers/`: State management (Pantry, UserProfile, Reviews).
+- `lib/services/`: API and AI service integrations (Gemini, Edamam).
+- `lib/models/`: Shared data models.
 
 ## 📈 Recent Optimizations
 
-- **API Efficiency**: Reduced Gemini payload sizes by 75-90% through intelligent image compression.
-- **Cache Strategy**: Implemented a dual-layer caching system for recipes to minimize API calls and improve load times.
-- **UI/UX**: Refined the "Confirm Detected Items" flow with interactive chips and quantity adjustments.
+- **Architectural Stabilization**: Transitioned to a feature-first structure for cleaner separation of concerns.
+- **Environment Security**: Migrated all API keys to `flutter_dotenv` for protected credentials.
+- **Build Optimization**: Integrated precompiled Firestore binary frameworks and raised iOS deployment target to 15.0 for improved stability and speed.
+- **State Integration**: Centralized pantry and profile logic using Providers, removing redundant callbacks.
 
 ---
 *Note: This project is actively being developed. For detailed implementation notes, refer to the internal summary files.*

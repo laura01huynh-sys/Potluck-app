@@ -8,7 +8,7 @@ import '../../../../core/format.dart';
 import '../../../../models/ingredient.dart';
 import '../../../../models/recipe.dart';
 import '../../../../models/review.dart';
-import '../../../profile/models/user_profile.dart';
+import '../../../features/profile/models/user_profile.dart';
 
 /// Recipe card used in feed, discover, and profile (saved/cooked).
 /// Navigation and image caching are provided by the parent via [onTap],
@@ -60,7 +60,7 @@ class RecipeCard extends StatefulWidget {
 
   /// Optional. When saving a recipe, parent can download and cache the image.
   final Future<void> Function(String recipeId, String? imageUrl)?
-      ensureRecipeImageCached;
+  ensureRecipeImageCached;
 
   const RecipeCard({
     super.key,

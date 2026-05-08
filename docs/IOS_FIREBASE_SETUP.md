@@ -17,7 +17,7 @@ Use this checklist after moving from Supabase to Firebase so the iOS build works
 
 ## 2. Clean and reinstall dependencies
 
-From the **project root** (e.g. `my_first_app/`):
+From the **project root** (e.g. `Potluck-app/`):
 
 ```bash
 # Clean Flutter build and get packages
