@@ -74,7 +74,7 @@ class _PantryScreenState extends State<PantryScreen> {
 
     try {
       // Use centralized API key from GeminiConfig (supports environment variables)
-      const String apiKey = GeminiConfig.apiKey;
+      final String apiKey = GeminiConfig.apiKey;
 
       // Check if API key is configured
       if (apiKey.isEmpty || apiKey == 'YOUR_GOOGLE_GENERATIVE_AI_API_KEY') {
@@ -86,10 +86,8 @@ class _PantryScreenState extends State<PantryScreen> {
       final detectionService = IngredientDetectionService(apiKey: apiKey);
 
       // Detect ingredients from image using AI
-      final detectedIngredients =
-          await detectionService.detectIngredientsFromImage(
-        fridgeImage.imageFile,
-      );
+      final detectedIngredients = await detectionService
+          .detectIngredientsFromImage(fridgeImage.imageFile);
 
       if (!mounted) return;
       Navigator.pop(context); // Close loading dialog
@@ -489,9 +487,9 @@ class _PantryScreenState extends State<PantryScreen> {
               final summed = existingAmount + addedAmount;
               newAmount =
                   ingredient.unitType == UnitType.count &&
-                          summed == summed.roundToDouble()
-                      ? summed.toInt()
-                      : summed;
+                      summed == summed.roundToDouble()
+                  ? summed.toInt()
+                  : summed;
             }
             widget.sharedIngredients[existingIndex] = existing.copyWith(
               amount: newAmount,
@@ -964,27 +962,29 @@ class _PantryScreenState extends State<PantryScreen> {
                                             return IngredientChip(
                                               ingredient: ingredient,
                                               isSelected: isSelected,
-                                              selectionEnabled: _isSelectionMode,
+                                              selectionEnabled:
+                                                  _isSelectionMode,
                                               onToggleSelected: () {
                                                 if (!_isSelectionMode) return;
                                                 final newSelection =
                                                     Set<String>.from(
-                                                  widget.selectedIngredientIds,
-                                                );
+                                                      widget
+                                                          .selectedIngredientIds,
+                                                    );
                                                 if (isSelected) {
                                                   newSelection.remove(
                                                     ingredient.id,
                                                   );
                                                 } else {
-                                                  newSelection
-                                                      .add(ingredient.id);
+                                                  newSelection.add(
+                                                    ingredient.id,
+                                                  );
                                                 }
                                                 widget.onSelectionChanged(
                                                   newSelection,
                                                 );
                                               },
-                                              onDelete: () =>
-                                                  _deleteIngredient(
+                                              onDelete: () => _deleteIngredient(
                                                 ingredient.id,
                                               ),
                                             );
@@ -1278,4 +1278,3 @@ class _PantryScreenState extends State<PantryScreen> {
     );
   }
 }
-

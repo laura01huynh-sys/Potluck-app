@@ -94,7 +94,9 @@ String abbreviateUnit(String unit) {
   return m[l] ?? unit;
 }
 
-class RecipeUtils {
+class FormatUtils {
+  static double parseDouble(dynamic a) => amountAsDouble(a);
+
   static const _desc = {
     'large',
     'medium',

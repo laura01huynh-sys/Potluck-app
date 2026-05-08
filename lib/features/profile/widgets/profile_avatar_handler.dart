@@ -1,9 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../core/constants.dart';
+import '../../../core/constants.dart';
 import '../models/user_profile.dart';
 
 /// Handles profile picture changes: camera, gallery, and remove.

@@ -34,6 +34,7 @@ class ProfileRecipeGrid extends StatelessWidget {
     required this.userProfile,
     required this.onProfileUpdated,
     required this.communityReviews,
+    this.onAddCommunityReview,
     required this.onRecipeTap,
     this.isCookedTab = false,
     this.onDelete,
@@ -75,8 +76,7 @@ class ProfileRecipeGrid extends StatelessWidget {
       itemCount: recipes.length,
       itemBuilder: (context, index) {
         final recipe = recipes[index];
-        final imageUrlToUse =
-            recipe.imageUrl.isNotEmpty ? recipe.imageUrl : '';
+        final imageUrlToUse = recipe.imageUrl.isNotEmpty ? recipe.imageUrl : '';
 
         final (matchPercentage, missingCount, missingIngredients) =
             _computePantryMatch(recipe);
@@ -139,9 +139,10 @@ class ProfileRecipeGrid extends StatelessWidget {
           continue;
         }
         final hasIngredient = pantryNames.any(
-          (pantryNameLower) =>
-              IngredientMatchService.ingredientMatches(
-                  recipeIng, pantryNameLower),
+          (pantryNameLower) => IngredientMatchService.ingredientMatches(
+            recipeIng,
+            pantryNameLower,
+          ),
         );
         if (hasIngredient) matched++;
       }
@@ -149,9 +150,10 @@ class ProfileRecipeGrid extends StatelessWidget {
       missingIngredients = recipe.ingredients.where((recipeIng) {
         if (IngredientMatchService.isBasicStaple(recipeIng)) return false;
         final hasIngredient = pantryNames.any(
-          (pantryNameLower) =>
-              IngredientMatchService.ingredientMatches(
-                  recipeIng, pantryNameLower),
+          (pantryNameLower) => IngredientMatchService.ingredientMatches(
+            recipeIng,
+            pantryNameLower,
+          ),
         );
         return !hasIngredient;
       }).toList();

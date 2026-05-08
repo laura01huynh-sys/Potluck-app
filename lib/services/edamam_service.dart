@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:http/http.dart' as http;
 import '../models/ingredient.dart';
-import '../models/recipe.dart';
 import '../core/format.dart';
 import '../core/constants.dart';
 

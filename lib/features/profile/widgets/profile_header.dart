@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../../core/constants.dart';
+import '../../../core/constants.dart';
 
 /// Profile header with avatar, username, and optional tap-to-change-photo.
 class PotluckProfileHeader extends StatelessWidget {

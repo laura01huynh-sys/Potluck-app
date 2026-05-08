@@ -13,7 +13,7 @@ class UserProfileProvider with ChangeNotifier {
   Set<String> get followedAuthorIds => _followedAuthorIds;
 
   Future<void> loadProfile() async {
-    final uid = FirebaseService.currentUserId;
+    final uid = FirebaseService.currentUser?.uid;
     if (uid == null) {
       _isLoading = false;
       notifyListeners();
@@ -24,8 +24,8 @@ class UserProfileProvider with ChangeNotifier {
     notifyListeners();
 
     try {
-      final profile = await ProfileService.loadUserProfile(uid);
-      _userProfile = profile;
+      final result = await ProfileService.loadProfile();
+      _userProfile = result.profile;
     } catch (e) {
       debugPrint('UserProfileProvider.loadProfile error: $e');
     } finally {
@@ -37,7 +37,7 @@ class UserProfileProvider with ChangeNotifier {
   Future<void> updateProfile(UserProfile updatedProfile) async {
     _userProfile = updatedProfile;
     notifyListeners();
-    await ProfileService.saveUserProfile(updatedProfile);
+    await ProfileService.saveProfile(updatedProfile, {}, []);
   }
 
   void toggleFollow(String authorId) {
